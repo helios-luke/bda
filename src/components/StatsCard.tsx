@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 
 interface StatsCardProps {
@@ -10,7 +11,7 @@ interface StatsCardProps {
 }
 
 const StatsCard = ({ title, value, subtitle, icon: Icon, trend, glowClass }: StatsCardProps) => (
-    <div className={`rounded-xl border border-border bg-card p-4 shadow-sm ${glowClass || ''}`}>
+    <div className={`rounded-xl border border-border bg-card p-4 shadow-sm transition-all duration-300 ${glowClass || ''}`}>
         <div className="flex items-center justify-between">
             <Icon className="h-5 w-5 text-muted-foreground" />
             {trend && (
@@ -19,10 +20,24 @@ const StatsCard = ({ title, value, subtitle, icon: Icon, trend, glowClass }: Sta
                 </span>
             )}
         </div>
-        <div className="mt-2 text-2xl font-bold">{value}</div>
+        <div className="relative mt-2 h-8 overflow-hidden">
+            <AnimatePresence mode="popLayout">
+                <motion.div
+                    key={value}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="text-2xl font-bold truncate"
+                >
+                    {value}
+                </motion.div>
+            </AnimatePresence>
+        </div>
         <div className="text-xs font-medium text-foreground">{title}</div>
         <div className="text-[10px] text-muted-foreground">{subtitle}</div>
     </div>
 );
 
 export default StatsCard;
+

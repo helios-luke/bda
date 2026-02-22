@@ -8,15 +8,17 @@ import {
     Tooltip,
     Legend,
     Area,
-    ComposedChart
+    ComposedChart,
+    ReferenceLine
 } from 'recharts';
 import { Region } from '@/data/mockData';
 
 interface NDVIChartProps {
     selectedRegion: Region | null;
+    selectedYear: number;
 }
 
-const NDVIChart = ({ selectedRegion }: NDVIChartProps) => {
+const NDVIChart = ({ selectedRegion, selectedYear }: NDVIChartProps) => {
     if (!selectedRegion) {
         return (
             <div className="flex h-full items-center justify-center text-muted-foreground italic text-sm">
@@ -84,6 +86,12 @@ const NDVIChart = ({ selectedRegion }: NDVIChartProps) => {
                         fillOpacity={1}
                         fill="url(#colorNdvi)"
                         name="NDVI"
+                    />
+                    <ReferenceLine
+                        x={selectedYear}
+                        stroke="hsl(var(--primary))"
+                        strokeDasharray="3 3"
+                        label={{ value: 'Current Year', position: 'top', fill: 'hsl(var(--primary))', fontSize: 10 }}
                     />
                     <Line
                         yAxisId="left"
